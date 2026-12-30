@@ -3,7 +3,7 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070a">
 <title>SM PS4 HOST</title>
 
@@ -21,55 +21,53 @@ html,body{
 
 .stage{
  position:fixed;
- inset:0;
- width:100vw;
- height:100vh;
- overflow:hidden;
+ width:min(100vw,177.78vh);
+ aspect-ratio:16/9;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
 }
 
 .banner{
  width:100%;
  height:100%;
  display:block;
- object-fit:cover;
- object-position:center;
+ object-fit:contain;
 }
 
-/* منطقة زر GOLDHEN داخل الصورة */
+/* زر الضغط فوق الزر الذهبي بالصورة */
 .hotspot{
  position:absolute;
- left:29%;
- top:36%;
- width:31%;
- height:12%;
+ left:30%;
+ top:65%;
+ width:39%;
+ height:13%;
  border:0;
  border-radius:40px;
  background:transparent;
  cursor:pointer;
 }
 
-/* رسالة الانتظار تظهر مكان الزر */
+/* رسالة الانتظار بنفس مكان الزر */
 #status{
  display:none;
  position:absolute;
- left:29%;
- top:36%;
- width:31%;
- height:12%;
+ left:30%;
+ top:65%;
+ width:39%;
+ height:13%;
  align-items:center;
  justify-content:center;
- border:1px solid #e6d2a8;
+ border:2px solid #e6d2a8;
  border-radius:40px;
  background:rgba(5,7,10,.94);
  color:#f0d69a;
- font-size:clamp(12px,2.5vw,22px);
+ font-size:clamp(14px,2.2vw,25px);
  font-weight:bold;
  text-align:center;
- line-height:1.3;
  text-shadow:0 0 10px #c9a45d;
 }
 
-/* نافذة اختيار النظام */
 #chooser{
  width:min(85vw,360px);
  padding:24px;
@@ -78,17 +76,10 @@ html,body{
  background:#0b0d11;
  color:#f0d69a;
  text-align:center;
- box-shadow:0 15px 50px #000b;
 }
 
 #chooser::backdrop{
- background:rgba(0,0,0,.75);
- backdrop-filter:blur(4px);
-}
-
-#chooser h2{
- font-size:20px;
- margin:0 0 18px;
+ background:rgba(0,0,0,.78);
 }
 
 .choice{
@@ -115,11 +106,10 @@ html,body{
  position:fixed;
  width:1px;
  height:1px;
- left:-20px;
- top:-20px;
+ left:-10px;
+ top:-10px;
  border:0;
  opacity:0;
- pointer-events:none;
 }
 </style>
 </head>
@@ -136,7 +126,6 @@ html,body{
 <button
  class="hotspot"
  id="activate"
- type="button"
  aria-label="تفعيل GOLDHEN"
  onclick="openChooser()">
 </button>
@@ -175,28 +164,21 @@ const statusText=document.getElementById('status');
 const activate=document.getElementById('activate');
 
 function openChooser(){
- if(!started){
-  chooser.showModal();
- }
+ if(!started) chooser.showModal();
 }
 
 function startHost(fw){
-
  if(started)return;
 
  started=true;
  chooser.close();
 
- // إخفاء منطقة زر التفعيل وإظهار الانتظار مكانها
  activate.style.display='none';
  statusText.style.display='flex';
  statusText.textContent='PLEASE WAIT...';
 
- // تحميل الاستضافة المختارة
  document.getElementById('hostFrame').src=
-  fw==='1404'
-   ? '1404/index.html'
-   : '1405/index.html';
+ fw==='1404'?'1404/index.html':'1405/index.html';
 }
 </script>
 
